@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Item</title>
+</head>
+<body>
+    <h1>Edit: {{ item.item_name }}</h1> <form method="POST" action="{% url 'edit_item' item.pk %}">
+        {% csrf_token %} 
+        
+        {{ form.as_p }}
+
+        <button type="submit">Update Item</button>
+    </form>
+    
+    <p><a href="{% url 'index' %}">Cancel and go back to list</a></p>
+</body>
+</html>

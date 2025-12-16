@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Item</title>
+</head>
+<body>
+    <h1>Add a New Item</h1>
+
+    <form method="POST" action="{% url 'add_item' %}">
+        
+        {% csrf_token %} 
+        
+        {{ form.as_p }}
+
+        <button type="submit">Save Item</button>
+    </form>
+    
+    <p><a href="{% url 'index' %}">Back to Item List</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My App Home</title>
+</head>
+<body>
+    <h1>Basic Django App</h1>
+    
+    <p>The current date and time is: <strong>{{ current_time }}</strong></p>
+
+    <h2>Items in the Database:</h2>
+
+    {% if item_list %} 
+        <ul>
+            {% for item in item_list %}
+                <li>
+                    <strong>{{ item.item_name }}</strong> (Created: {{ item.created_at }})
+                    
+                    [ <a href="{% url 'edit_item' item.pk %}">Edit</a> ] 
+                    [ <a href="{% url 'delete_item' item.pk %}">Delete</a> ]
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No items have been added yet.</p>
+    {% endif %}
+
+</body>
+</html>
